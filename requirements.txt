@@ -1,0 +1,21 @@
+# Python 3.13, inside the conda env: conda activate tolkien && pip install -r requirements.txt
+# Install from WSL. On Linux, the PyPI torch wheel is the CUDA 13 build.
+# JAX CUDA 13 needs an NVIDIA driver >= 580 (this machine: 582.16).
+
+# Hierarchical model. The cuda13 extra installs the CUDA JAX plugin and NVIDIA libraries.
+numpyro[cuda13]>=0.22.0
+jax[cuda13]>=0.12.0
+
+# RL. torch >= 2.11 on Linux is built for CUDA 13.
+torch>=2.11.0
+gymnasium>=1.0
+
+# Data and database.
+pybaseball>=2.2.7
+pandas>=2.2
+sqlalchemy>=2.0
+pymysql>=1.1
+
+# Notebook
+ipykernel>=6.29
+jupyter>=1.1
