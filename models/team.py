@@ -40,8 +40,9 @@ def team_level_model(n_games, n_teams, n_stadia, home_teams, away_teams, stadium
 
 	#per stadium
 	with numpyro.plate("num_stadia", n_stadia):
-		eta_s = numpyro.sample("eta_s", dist.Normal(eta, 0.01))
+		eta_s_z = numpyro.sample("eta_s_z", dist.Normal(0, 1))
 		rho_s = numpyro.sample("rho_s", dist.Normal(0, 0.25))
+	eta_s = numpyro.deterministic("eta_s", eta + 0.01 * eta_s_z)
 
 	#per team
 	with numpyro.plate("num_teams", n_teams):
