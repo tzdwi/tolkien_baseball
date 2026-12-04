@@ -46,14 +46,14 @@ def team_level_model(n_games, n_teams, n_stadia, home_teams, away_teams, stadium
 
 	#per team
 	with numpyro.plate("num_teams", n_teams):
-		omega_t_home_centered = numpyro.sample("omega_t_home_c", dist.Normal(0.0, std_omega_t_home))
-		omega_t_away_centered = numpyro.sample("omega_t_away_c", dist.Normal(0.0, std_omega_t_away))
-		delta_t_home_centered = numpyro.sample("delta_t_home_c", dist.Normal(0.0, std_delta_t_home))
-		delta_t_away_centered = numpyro.sample("delta_t_away_c", dist.Normal(0.0, std_delta_t_away))
-	omega_t_home = numpyro.deterministic("omega_t_home", omega_t_home_centered - jnp.mean(omega_t_home_centered))
-	omega_t_away = numpyro.deterministic("omega_t_away", omega_t_away_centered - jnp.mean(omega_t_away_centered))
-	delta_t_home = numpyro.deterministic("delta_t_home", delta_t_home_centered - jnp.mean(delta_t_home_centered))
-	delta_t_away = numpyro.deterministic("delta_t_away", delta_t_away_centered - jnp.mean(delta_t_away_centered))
+		omega_t_home_z = numpyro.sample("omega_t_home_z", dist.Normal(0.0, 1.0))
+		omega_t_away_z = numpyro.sample("omega_t_away_z", dist.Normal(0.0, 1.0))
+		delta_t_home_z = numpyro.sample("delta_t_home_z", dist.Normal(0.0, 1.0))
+		delta_t_away_z = numpyro.sample("delta_t_away_z", dist.Normal(0.0, 1.0))
+	omega_t_home = numpyro.deterministic("omega_t_home", std_omega_t_home * (omega_t_home_z - jnp.mean(omega_t_home_z)))
+	omega_t_away = numpyro.deterministic("omega_t_away", std_omega_t_away * (omega_t_away_z - jnp.mean(omega_t_away_z)))
+	delta_t_home = numpyro.deterministic("delta_t_home", std_delta_t_home * (delta_t_home_z - jnp.mean(delta_t_home_z)))
+	delta_t_away = numpyro.deterministic("delta_t_away", std_delta_t_away * (delta_t_away_z - jnp.mean(delta_t_away_z)))
 
 	# per game
 	with numpyro.plate("num_games", n_games):
